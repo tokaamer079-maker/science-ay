@@ -1,0 +1,1619 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>أبطال التكنولوجيا - مغامرة الوحدة الأولى (ICT)</title>
+<style>
+:root{
+  --bg:#060c1a;
+  --panel:#0d172a;
+  --panel2:#13223f;
+  --cyan:#00f2fe;
+  --sky:#38bdf8;
+  --purple:#a855f7;
+  --green:#4ade80;
+  --orange:#fb923c;
+  --gold:#facc15;
+  --text:#f8fafc;
+  --muted:#94a3b8;
+  --red:#f43f5e;
+  --border:#1e3a5f;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:'Segoe UI',Tahoma,Arial,sans-serif;
+  background-color:var(--bg);
+  background-image:
+    radial-gradient(circle at 12% 15%, rgba(0,242,254,.14) 0, transparent 34%),
+    radial-gradient(circle at 88% 82%, rgba(168,85,247,.16) 0, transparent 36%),
+    radial-gradient(circle at 50% 45%, rgba(74,222,128,.07) 0, transparent 45%),
+    linear-gradient(rgba(56,189,248,.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(56,189,248,.05) 1px, transparent 1px);
+  background-size:100% 100%, 100% 100%, 100% 100%, 34px 34px, 34px 34px;
+  color:var(--text);
+  min-height:100vh;
+}
+button,input,select{font:inherit}
+button{
+  cursor:pointer;
+  border:0;
+  border-radius:14px;
+  padding:12px 18px;
+  font-weight:bold;
+  transition:.2s transform,.2s filter,.2s box-shadow;
+}
+button:hover:not(:disabled){transform:translateY(-2px);filter:brightness(1.08)}
+button:focus-visible{outline:3px solid var(--cyan)}
+button:disabled{cursor:not-allowed;opacity:.65}
+
+.primary{
+  background:linear-gradient(120deg,var(--cyan),var(--sky));
+  color:#041224;
+  box-shadow:0 6px 20px rgba(0,242,254,.28);
+}
+.secondary{
+  background:#13223f;
+  color:#e2e8f0;
+  border:1px solid #264673;
+}
+.topbar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  padding:14px max(4vw,16px);
+  border-bottom:1px solid var(--border);
+  background:rgba(6,12,26,.88);
+  position:sticky;
+  top:0;
+  z-index:10;
+  backdrop-filter:blur(12px);
+}
+.brand{
+  font-size:clamp(18px,3vw,24px);
+  font-weight:900;
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+.brand span{
+  background:linear-gradient(90deg,var(--cyan),var(--green));
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+.topstats{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.pill{
+  background:#111f38;
+  border:1px solid #254570;
+  border-radius:99px;
+  padding:8px 14px;
+  font-size:14px;
+  font-weight:700;
+}
+.wrap{width:min(1060px,93vw);margin:26px auto 70px}
+.screen{display:none;animation:fade .32s ease}
+.screen.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+.panel{
+  background:linear-gradient(155deg,rgba(19,34,63,.95),rgba(10,18,36,.97));
+  border:1px solid #23426b;
+  border-radius:26px;
+  padding:clamp(20px,4vw,34px);
+  box-shadow:0 20px 60px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.06);
+}
+.eyebrow{
+  color:var(--cyan);
+  letter-spacing:.6px;
+  font-weight:800;
+  font-size:13px;
+  text-transform:uppercase;
+}
+.muted{color:var(--muted);line-height:1.85}
+.progressbar{
+  height:11px;
+  background:#162847;
+  border-radius:99px;
+  overflow:hidden;
+  margin:12px 0 20px;
+  border:1px solid #23426b;
+}
+.progressbar div{
+  height:100%;
+  width:0;
+  background:linear-gradient(90deg,var(--cyan),var(--green),var(--purple));
+  transition:width .35s ease;
+}
+
+.levelgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:18px}
+.levelcard{
+  padding:22px;
+  background:linear-gradient(160deg,#11203b,#0b1528);
+  border:1px solid #24446e;
+  border-radius:22px;
+  transition:.22s transform,.22s border-color;
+}
+.levelcard:hover:not(.locked){border-color:var(--cyan);transform:translateY(-3px)}
+.levelcard h3{margin:10px 0 8px;color:#f8fafc;font-size:19px}
+.levelcard p{color:var(--muted);font-size:14px;line-height:1.65}
+.levelcard .emoji{font-size:36px}
+.levelcard button{width:100%;margin-top:10px}
+.levelcard.locked{opacity:.58;filter:grayscale(.35)}
+
+.sectionhead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.question{
+  font-size:clamp(19px,3vw,24px);
+  line-height:1.75;
+  margin:18px 0 12px;
+  cursor:pointer;
+  border-radius:16px;
+  padding:12px 14px;
+  background:rgba(15,30,56,.65);
+  border:1px dashed #2b5285;
+  transition:background .2s,border-color .2s;
+}
+.question:hover{border-color:var(--cyan);background:rgba(21,42,77,.85)}
+.question-audio{
+  width:46px;
+  height:46px;
+  padding:0;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:50%;
+  font-size:22px;
+  line-height:1;
+}
+.options{display:grid;gap:12px;margin-top:14px}
+.option{
+  background:#122340;
+  color:var(--text);
+  border:2px solid #264875;
+  text-align:right;
+  padding:16px 18px;
+  border-radius:16px;
+  font-size:16px;
+  line-height:1.6;
+}
+.option:hover:not(:disabled){border-color:var(--cyan);background:#172d52}
+.option.correct{border-color:var(--green);background:#0f3d26;color:#dcfce7}
+.option.wrong{border-color:var(--red);background:#4c1120;color:#ffe4e6}
+
+.feedback{
+  padding:16px;
+  border-radius:16px;
+  margin-top:16px;
+  line-height:1.75;
+  background:#11203b;
+  border:1px solid #24446e;
+  color:#cbd5e1;
+  min-height:52px;
+  font-size:15px;
+}
+.feedback.good{background:#0d3b24;border-color:var(--green);color:#bbf7d0}
+.feedback.bad{background:#4a1220;border-color:var(--red);color:#fecdd3}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+
+.badgegrid{display:flex;gap:12px;flex-wrap:wrap;margin:20px 0}
+.badgeitem{border:1px solid #264673;background:#11203b;padding:12px 18px;border-radius:16px;font-weight:bold}
+.badgeitem.earned{
+  border-color:var(--cyan);
+  background:linear-gradient(135deg,#0c3547,#1e1b4b);
+  color:#e0f2fe;
+  box-shadow:0 0 18px rgba(0,242,254,.22);
+}
+.notice{font-size:13px;color:var(--muted);line-height:1.8}
+.footer{text-align:center;color:#64748b;font-size:13px;margin-top:34px}
+
+/* بطاقة الإنفوجرافيك التفاعلية المصغرة */
+.question-visual{
+  display:grid;
+  grid-template-columns:minmax(115px,.72fr) minmax(0,1.65fr);
+  gap:16px;
+  align-items:stretch;
+  margin:14px 0 18px;
+  padding:16px;
+  border:1px solid #1d4ed8;
+  border-radius:22px;
+  background:linear-gradient(135deg,#091936,#112447 65%,#1a1640);
+  overflow:hidden;
+  box-shadow:inset 0 0 25px rgba(0,242,254,.08);
+}
+.visual-picture{
+  min-height:145px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+  border-radius:18px;
+  background:radial-gradient(circle at 50% 45%,rgba(0,242,254,.25),#0b172e 72%);
+  font-size:clamp(46px,7vw,74px);
+  isolation:isolate;
+}
+.visual-picture:before,.visual-picture:after{
+  content:"";
+  position:absolute;
+  border:1.5px solid rgba(0,242,254,.45);
+  border-radius:50%;
+  width:105px;
+  height:105px;
+  z-index:-1;
+}
+.visual-picture:after{
+  width:142px;
+  height:142px;
+  border-style:dashed;
+  border-color:rgba(168,85,247,.55);
+  animation:spinVisual 16s linear infinite;
+}
+.visual-picture .visual-mini{position:absolute;font-size:26px;filter:drop-shadow(0 2px 6px rgba(0,0,0,.6))}
+.visual-mini.one{top:12px;right:12px}
+.visual-mini.two{bottom:12px;left:12px}
+.visual-heading{font-weight:900;color:var(--cyan);margin-bottom:11px;font-size:16px}
+.infographic-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.info-step{
+  background:rgba(8,16,33,.88);
+  border:1px solid #234570;
+  border-radius:14px;
+  padding:10px 8px;
+  text-align:center;
+  min-width:0;
+}
+.info-step .step-icon{display:block;font-size:24px;margin-bottom:5px}
+.info-step b{display:block;color:#f8fafc;font-size:12.5px;line-height:1.45}
+.info-step small{display:block;color:#94a3b8;font-size:11px;line-height:1.5;margin-top:4px}
+.info-ribbon{font-size:12.5px;color:var(--green);margin-top:10px;line-height:1.6;font-weight:600}
+@keyframes spinVisual{to{transform:rotate(360deg)}}
+
+/* الروبوت المساعد بيكسو (Pixo) */
+.helper{
+  position:fixed;
+  left:20px;
+  bottom:16px;
+  z-index:12;
+  display:flex;
+  align-items:flex-end;
+  gap:10px;
+  direction:ltr;
+  pointer-events:none;
+}
+.helper-bubble{
+  direction:rtl;
+  max-width:255px;
+  background:#0f1d36;
+  color:#f8fafc;
+  border:2px solid var(--cyan);
+  border-radius:18px 18px 4px 18px;
+  padding:11px 14px;
+  font-size:13.5px;
+  line-height:1.65;
+  box-shadow:0 10px 28px rgba(0,0,0,.55), 0 0 15px rgba(0,242,254,.2);
+}
+.helper-bot{
+  width:76px;
+  height:94px;
+  position:relative;
+  filter:drop-shadow(0 8px 12px rgba(0,0,0,.6));
+  animation:bob 2.4s ease-in-out infinite;
+}
+.bot-antenna{
+  position:absolute;
+  top:0;
+  left:35px;
+  width:5px;
+  height:14px;
+  background:var(--sky);
+  border-radius:5px;
+}
+.bot-antenna:after{
+  content:"";
+  position:absolute;
+  top:-6px;
+  left:-4.5px;
+  width:14px;
+  height:14px;
+  border-radius:50%;
+  background:var(--green);
+  box-shadow:0 0 14px var(--green);
+}
+.bot-face{
+  position:absolute;
+  top:13px;
+  left:5px;
+  width:66px;
+  height:48px;
+  background:linear-gradient(135deg,#1e3a8a,#0f172a);
+  border:3.5px solid var(--cyan);
+  border-radius:18px;
+  box-shadow:inset 0 -5px rgba(0,242,254,.25);
+}
+.bot-face i{
+  position:absolute;
+  top:14px;
+  width:10px;
+  height:12px;
+  border-radius:50%;
+  background:var(--cyan);
+  box-shadow:0 0 8px var(--cyan);
+}
+.bot-face i:first-child{left:13px}
+.bot-face i:nth-child(2){right:13px}
+.bot-face b{
+  position:absolute;
+  bottom:7px;
+  left:23px;
+  width:16px;
+  height:6px;
+  border-radius:0 0 10px 10px;
+  background:var(--green);
+}
+.bot-body{
+  position:absolute;
+  bottom:0;
+  left:17px;
+  width:42px;
+  height:31px;
+  border:3px solid var(--purple);
+  border-radius:12px;
+  background:linear-gradient(135deg,#3b82f6,#7e22ce);
+  color:#fff;
+  font-weight:900;
+  font-size:12px;
+  text-align:center;
+  padding-top:5px;
+  letter-spacing:.5px;
+}
+.bot-body:before,.bot-body:after{
+  content:"";
+  position:absolute;
+  top:7px;
+  width:7px;
+  height:17px;
+  border-radius:5px;
+  background:var(--cyan);
+  border:2px solid #0f172a;
+}
+.bot-body:before{left:-11px}
+.bot-body:after{right:-11px}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+
+/* النوافذ المنبثقة */
+.modal{
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:25;
+  background:rgba(4,9,20,.86);
+  padding:18px;
+  align-items:center;
+  justify-content:center;
+  backdrop-filter:blur(6px);
+}
+.modal.open{display:flex}
+.modal-card{
+  width:min(580px,100%);
+  max-height:86vh;
+  overflow:auto;
+  background:#0f1d36;
+  border:1.5px solid var(--cyan);
+  border-radius:24px;
+  padding:24px;
+  box-shadow:0 24px 80px rgba(0,0,0,.75);
+}
+.instruction-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0}
+.instruction-card{
+  display:flex;
+  gap:12px;
+  align-items:flex-start;
+  background:#091326;
+  border:1px solid #213f66;
+  border-radius:16px;
+  padding:14px;
+}
+.instruction-card>span{font-size:26px;flex:0 0 auto}
+.instruction-card b{color:#f8fafc}
+.instruction-card p{margin:5px 0 0;color:var(--muted);line-height:1.7;font-size:13.5px}
+
+.sound-toggle{width:42px;height:42px;padding:0;font-size:20px;display:inline-flex;align-items:center;justify-content:center}
+.sound-toggle.muted{border-color:var(--red);background:#4c1120}
+
+.completion-card{text-align:center;width:min(560px,100%)}
+.completion-trophy{font-size:74px;animation:bob 1.8s ease-in-out infinite}
+.completion-score{font-size:28px;color:var(--cyan);font-weight:900;margin:12px 0}
+.completion-badge{
+  display:inline-block;
+  padding:14px 20px;
+  border:1.5px solid var(--cyan);
+  background:linear-gradient(135deg,#0c3547,#1e1b4b);
+  color:#e0f2fe;
+  border-radius:18px;
+  font-size:20px;
+  font-weight:900;
+  margin:10px 0 18px;
+}
+.completion-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:18px}
+.level-percent{font-size:22px;font-weight:900;color:var(--green);margin:10px 0}
+.badge-missed{
+  display:inline-block;
+  padding:14px 18px;
+  border:1px dashed #64748b;
+  background:#091326;
+  color:#94a3b8;
+  border-radius:16px;
+  font-size:17px;
+  font-weight:800;
+  margin:10px 0 18px;
+}
+
+/* خريطة المحطات الرقمية */
+.route-map{margin:18px 0 8px;padding:18px 14px;background:#081224;border:1px solid #214069;border-radius:20px}
+.route-line{display:flex;align-items:center;gap:6px;direction:rtl}
+.route-stop{flex:1;min-width:0;text-align:center;font-size:12.5px;color:#94a3b8;font-weight:600}
+.route-stop .pin{display:block;font-size:26px;margin-bottom:6px}
+.route-stop.reached{color:var(--green)}
+.route-track{height:4px;flex:1;background:#213e66;border-radius:8px;position:relative}
+.route-track.done{background:linear-gradient(90deg,var(--green),var(--cyan))}
+.plane{font-size:36px;text-align:center;margin-top:6px;animation:fly 2.2s ease-in-out infinite;filter:drop-shadow(0 0 12px rgba(0,242,254,.6))}
+@keyframes fly{0%,100%{transform:translateX(-8px) translateY(3px) rotate(-6deg)}50%{transform:translateX(8px) translateY(-8px) rotate(5deg)}}
+
+.travel-path{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:14px;
+  flex-wrap:wrap;
+  margin:22px 0;
+  padding:22px;
+  background:#081224;
+  border:1px solid #214069;
+  border-radius:20px;
+}
+.travel-city{padding:14px 18px;background:#122340;border:1px solid #284c7a;border-radius:16px;text-align:center}
+.travel-city strong{display:block;margin-top:6px}
+.travel-plane{font-size:44px;animation:fly 1.8s ease-in-out infinite}
+.travel-note{color:var(--muted);line-height:1.8}
+
+/* لوحة متابعة الطالب */
+.dashboard{margin-top:22px}
+.dash-controls{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.dash-controls select{padding:10px 14px;border-radius:12px;border:1px solid #264875;background:#091326;color:white}
+.dash-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0}
+.dash-kpi{padding:16px;background:#091326;border:1px solid #214069;border-radius:18px}
+.dash-kpi span{display:block;color:var(--muted);font-size:12.5px;line-height:1.6}
+.dash-kpi strong{display:block;font-size:26px;color:var(--cyan);margin-top:6px}
+.dash-level{padding:16px;background:#091326;border:1px solid #214069;border-radius:16px;margin:12px 0}
+.dash-level-head{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+.dash-level .progressbar{margin:10px 0}
+.dash-meta{display:flex;gap:14px;flex-wrap:wrap;color:var(--muted);font-size:12.5px}
+
+.nav-icons{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+.nav-icons button{padding:8px 12px;background:#122340;color:#f8fafc;border:1px solid #264875;font-size:13px}
+.nav-icons button:hover{background:#1b335c;border-color:var(--cyan)}
+
+#welcome .welcome-card{max-width:760px;margin:4vh auto;text-align:center}
+#welcome .welcome-card input{font-size:18px;text-align:center}
+#welcome .welcome-robot{font-size:84px;margin:8px;filter:drop-shadow(0 0 22px rgba(0,242,254,.45))}
+
+.celebrate-layer{position:fixed;inset:0;pointer-events:none;z-index:50;overflow:hidden}
+.celebrate-piece{position:absolute;top:-35px;font-size:26px;animation:fallCelebrate 1.55s ease-out forwards}
+@keyframes fallCelebrate{to{transform:translateY(110vh) rotate(650deg);opacity:0}}
+.good-pop{animation:goodPop .55s ease}
+@keyframes goodPop{0%{transform:scale(.93)}55%{transform:scale(1.03)}100%{transform:scale(1)}}
+
+@media(max-width:700px){
+  .levelgrid,.instruction-grid{grid-template-columns:1fr}
+  .topbar{align-items:flex-start;flex-direction:column}
+  .wrap{margin-top:18px}
+  .helper{left:10px;bottom:10px}
+  .helper-bubble{max-width:195px;font-size:12.5px}
+  .nav-icons{width:100%;justify-content:flex-start}
+  .nav-icons button{flex:1;min-width:78px}
+}
+@media(max-width:650px){.dash-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){
+  .question-visual{grid-template-columns:1fr;gap:12px}
+  .visual-picture{min-height:112px}
+  .infographic-steps{gap:6px}
+  .info-step{padding:8px 5px}
+  .info-step b{font-size:11.5px}
+  .info-step small{font-size:10.5px}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">🤖 أبطال <span>التكنولوجيا (ICT)</span></div>
+  <div class="topstats">
+    <div class="pill">⭐ النقاط: <b id="score">0</b></div>
+    <div class="pill">🏅 المحطات: <b id="completed">0</b>/4</div>
+    <button class="secondary sound-toggle" id="audioToggle" onclick="toggleAudio()" aria-label="كتم الصوت" title="كتم الصوت">🔊</button>
+  </div>
+  <nav class="nav-icons" id="mainNav" aria-label="التنقل الرئيسي" style="display:none">
+    <button onclick="goHome()">🏠 الرئيسية</button>
+    <button onclick="goToSection('routePanel')">🛰️ الخريطة الرقمية</button>
+    <button onclick="goToSection('levelsPanel')">🎯 المحطات</button>
+    <button onclick="goToSection('learnerDashboard')">📊 لوحة المتابعة</button>
+    <button onclick="showInstructions()">📖 التعليمات</button>
+  </nav>
+</header>
+
+<main class="wrap">
+<!-- شاشة الترحيب -->
+<section id="welcome" class="screen active">
+  <div class="panel welcome-card">
+    <div class="eyebrow">ICT GRADE 4 ADVENTURE • الصف الرابع الابتدائي - الوحدة الأولى</div>
+    <div class="welcome-robot">🤖</div>
+    <h1>أهلاً بك في عالم التكنولوجيا الذكي!</h1>
+    <p class="muted">أنا صديقك الروبوت <b>«بيكسو» (Pixo)</b>! سأرافقك في مغامرة رقمية شيّقة لاستكشاف أدوات العلماء، مكونات الحاسب، أنظمة التشغيل، التكنولوجيا المساعدة، وتحليل البيانات.</p>
+    <label for="playerName" style="font-weight:bold;color:var(--cyan)">اكتب اسمك يا بطل التكنولوجيا:</label><br>
+    <input id="playerName" maxlength="24" placeholder="مثال: آدم / سلمى" style="margin:12px 0 18px;padding:14px;width:min(100%,360px);border-radius:14px;border:1.5px solid #2b5285;background:#081224;color:white">
+    <div><button class="primary" onclick="startGame()">🚀 ابدأ المغامرة الرقمية</button></div>
+    <p class="notice">يتم حفظ نقاطك وشاراتك تلقائياً على هذا الجهاز.</p>
+  </div>
+</section>
+
+<!-- الشاشة الرئيسية والخريطة ولوحة المتابعة -->
+<section id="home" class="screen">
+  <div class="panel map-panel" id="routePanel">
+    <div class="sectionhead">
+      <h2>🛰️ خريطة المحطات الرقمية (الوحدة الأولى)</h2>
+      <span class="muted" id="progressText">0 من 4 محطات مكتملة</span>
+    </div>
+    <p class="muted">كل محطة تفتح لك أسراراً جديدة في مادة تكنولوجيا المعلومات والاتصالات. أنجز المحطة لتنطلق المركبة الرقمية إلى المحطة التالية!</p>
+    <div class="progressbar"><div id="progressFill"></div></div>
+    <div id="routeMap" class="route-map"></div>
+    <div id="levelsPanel" style="margin-top:22px">
+      <h2>🎯 اختر محطة التحدي</h2>
+      <div id="levelGrid" class="levelgrid"></div>
+    </div>
+  </div>
+
+  <div class="panel dashboard" id="learnerDashboard">
+    <div class="sectionhead">
+      <div>
+        <div class="eyebrow">ICT LEARNER ANALYTICS</div>
+        <h2>📊 لوحة متابعة بطل التكنولوجيا</h2>
+      </div>
+      <div class="dash-controls">
+        <label for="dashFilter">عرض:</label>
+        <select id="dashFilter" onchange="renderDashboard()">
+          <option value="all">كل المحطات</option>
+          <option value="0">المحطة الأولى</option>
+          <option value="1">المحطة الثانية</option>
+          <option value="2">المحطة الثالثة</option>
+          <option value="3">المحطة الرابعة</option>
+        </select>
+        <button class="secondary" onclick="renderDashboard()">🔄 تحديث البيانات</button>
+      </div>
+    </div>
+    <p class="muted">تابع نقاطك، وعدد الأسئلة المجابة، ودقة إجاباتك الرقمية في كل محطة من محطات الوحدة الأولى.</p>
+    <div class="dash-kpis" id="dashKpis"></div>
+    <div id="dashLevels"></div>
+    <p class="notice" id="dashHint">تُحفظ البيانات على هذا الجهاز فقط، وتُحدّث تلقائياً بعد كل إجابة.</p>
+  </div>
+</section>
+
+<!-- شاشة الأسئلة -->
+<section id="game" class="screen">
+  <div class="panel">
+    <div class="sectionhead">
+      <div>
+        <div class="eyebrow" id="levelEyebrow">المحطة الأولى</div>
+        <h2 id="levelTitle">محطة المستكشف الرقمي</h2>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+        <div class="pill" id="questionCounter">السؤال 1 من 5</div>
+        <button class="secondary" onclick="returnToDashboard()" title="العودة للخريطة ومتابعة التقدم">🏠 الرئيسية</button>
+      </div>
+    </div>
+    <p class="muted" id="levelIntro">أجب عن الأسئلة لتكتشف أدوات التكنولوجيا في حياتنا.</p>
+    <div class="progressbar"><div id="questionFill"></div></div>
+    <div id="questionArea"></div>
+  </div>
+</section>
+
+<!-- شاشة التتويج النهائية -->
+<section id="results" class="screen">
+  <div class="panel" style="text-align:center">
+    <div style="font-size:84px;margin-bottom:8px">🏆</div>
+    <div class="eyebrow">ICT UNIT 1 MISSION COMPLETE</div>
+    <h1>أنت الآن <span style="color:var(--cyan)">بطل التكنولوجيا الرقمي!</span></h1>
+    <p id="finalMessage" class="muted"></p>
+    <div class="badgegrid" id="finalBadges" style="justify-content:center"></div>
+    <h2>نتيجتك النهائية: <span id="finalScore" style="color:var(--green)">0</span> نقطة</h2>
+    <div class="actions" style="justify-content:center">
+      <button class="primary" onclick="goHome()">🛰️ العودة للخريطة الرقمية</button>
+      <button class="secondary" onclick="resetGame()">🔁 إعادة المغامرة من البداية</button>
+    </div>
+  </div>
+</section>
+
+<div class="footer">أبطال التكنولوجيا (ICT) • الصف الرابع الابتدائي - الوحدة الأولى • لعبة تعليمية تفاعلية</div>
+</main>
+
+<!-- الروبوت المساعد بيكسو (Pixo) -->
+<div id="helper" class="helper" aria-live="polite">
+  <div class="helper-bubble" id="helperBubble">أهلاً يا بطل! أنا الروبوت بيكسو، سأرافقك في مغامرة التكنولوجيا!</div>
+  <div class="helper-bot" aria-label="الروبوت الذكي بيكسو">
+    <span class="bot-antenna"></span>
+    <span class="bot-face"><i></i><i></i><b></b></span>
+    <span class="bot-body">ICT</span>
+  </div>
+</div>
+
+<!-- نافذة التعليمات -->
+<div id="instructionsModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="instructionsTitle">
+  <div class="modal-card">
+    <div class="sectionhead">
+      <h2 id="instructionsTitle">📖 تعليمات مغامرة التكنولوجيا</h2>
+      <button class="secondary" onclick="closeInstructions()" aria-label="إغلاق التعليمات">✕</button>
+    </div>
+    <div class="instruction-grid">
+      <div class="instruction-card"><span>🎯</span><div><b>ابدأ المغامرة</b><p>اكتب اسمك، ثم استكشف المحطات الرقمية الأربع بالترتيب. كل محطة تحتوي على <b>5 أسئلة تفاعلية</b>.</p></div></div>
+      <div class="instruction-card"><span>🧠</span><div><b>أجب وتعلّم</b><p>الإجابة الصحيحة تمنحك <b>10 نقاط</b>، والخاطئة تخصم <b>5 نقاط</b> وتعرض لك المعلومة الصحيحة.</p></div></div>
+      <div class="instruction-card"><span>⚡</span><div><b>مكافأة السرعة</b><p>إذا أجبت إجابة صحيحة خلال أقل من 10 ثوانٍ، تحصل على <b>5 نقاط إضافية</b>!</p></div></div>
+      <div class="instruction-card"><span>🚀</span><div><b>افتح المحطة التالية</b><p>عند تحقيق <b>50٪ أو أكثر</b> في المحطة، تفتح لك المحطة الرقمية التالية فوراً.</p></div></div>
+      <div class="instruction-card"><span>🏅</span><div><b>اجمع الشارات</b><p>تُمنح شارة المحطة الرقمية عند تحقيق <b>60٪ أو أكثر</b> في أسئلة المحطة.</p></div></div>
+      <div class="instruction-card"><span>🔊</span><div><b>القراءة الصوتية</b><p>اضغط على أيقونة السماعة أو نص السؤال لسماع السؤال بصوت واضح.</p></div></div>
+    </div>
+    <button class="primary" onclick="closeInstructions()">فهمت يا بيكسو، هيا نبدأ!</button>
+  </div>
+</div>
+
+<!-- نافذة انتهاء المحطة -->
+<div id="levelCompleteModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="completeTitle">
+  <div class="modal-card completion-card">
+    <div class="completion-trophy">🛸</div>
+    <div class="eyebrow">DIGITAL STATION COMPLETED</div>
+    <h2 id="completeTitle">رائع يا بطل التكنولوجيا!</h2>
+    <p id="completeMessage" class="muted"></p>
+    <div class="level-percent">نتيجة المحطة: <span id="completePercent">0</span>%</div>
+    <div class="completion-score">⭐ مجموع نقاطك: <span id="completeScore">0</span></div>
+    <p class="muted" id="badgeCaption">شارة المحطة:</p>
+    <div class="completion-badge" id="completeBadge"></div>
+    <div class="completion-actions">
+      <button class="primary" id="completeContinue" onclick="continueAfterLevel()">المتابعة</button>
+      <button class="secondary" id="completeReplay" onclick="retryCurrentLevel()">🔁 إعادة المحطة</button>
+      <button class="secondary" onclick="closeLevelCompleteToMap()">🛰️ العودة للخريطة</button>
+    </div>
+  </div>
+</div>
+
+<!-- نافذة الانتقال بين المحطات -->
+<div id="travelModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="travelTitle">
+  <div class="modal-card completion-card">
+    <div class="eyebrow">🛸 انتقال المركبة الرقمية</div>
+    <h2 id="travelTitle">المركبة الرقمية تنطلق!</h2>
+    <p id="travelMessage" class="travel-note"></p>
+    <div class="travel-path">
+      <div class="travel-city"><span id="travelFromEmoji">🛰️</span><strong id="travelFrom">المحطة الأولى</strong></div>
+      <div class="travel-plane">🛸</div>
+      <div class="travel-city"><span id="travelToEmoji">💻</span><strong id="travelTo">المحطة الثانية</strong></div>
+    </div>
+    <button class="primary" id="travelStart" onclick="landAtNextLevel()">هبوط وبدء المحطة التالية</button>
+  </div>
+</div>
+
+<!-- نافذة تأكيد إعادة ضبط اللعبة (بديل آمن لـ confirm) -->
+<div id="resetModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="resetTitle">
+  <div class="modal-card completion-card">
+    <div style="font-size:52px">⚠️</div>
+    <h2 id="resetTitle">هل تريد إعادة المغامرة من البداية؟</h2>
+    <p class="muted">سيتم مسح نقاطك وشاراتك المحفوظة على هذا الجهاز لتبدأ رحلة جديدة.</p>
+    <div class="completion-actions">
+      <button class="primary" style="background:linear-gradient(120deg,#f43f5e,#fb7185);color:#fff" onclick="confirmResetGame()">نعم، ابدأ من جديد</button>
+      <button class="secondary" onclick="closeResetModal()">تراجع</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const STORAGE_KEY = "ictGrade4HeroSave";
+
+const levels = [
+  {
+    title: "محطة المستكشف الرقمي",
+    name: "المحطة الأولى",
+    emoji: "🛰️",
+    desc: "الدرس الأول: أدوات الاستكشافات العلمية التي يستخدمها العلماء وعلماء الآثار.",
+    badge: "🛰️ مستكشف التكنولوجيا",
+    questions: [
+      {
+        q: "أي جهاز يستخدمه علماء الآثار لاكتشاف الأجسام والآثار المدفونة تحت سطح الأرض دون حفر؟",
+        opts: ["الرادار المخترق للأرض (GPR)", "الطابعة الليزرية", "مكبرات الصوت"],
+        a: 0,
+        why: "الرادار المخترق للأرض (GPR) يُرسل موجات لاكتشاف الأجسام المدفونة تحت سطح الأرض."
+      },
+      {
+        q: "يُستخدم جهاز «مقياس المغناطيسية» للعثور على المعادن المدفونة في باطن الأرض.",
+        opts: ["صح", "خطأ"],
+        a: 0,
+        why: "مقياس المغناطيسية يقيس المجال المغناطيسي ويساعد في اكتشاف المعادن تحت الأرض."
+      },
+      {
+        q: "كيف يساعد نظام تحديد المواقع العالمي (GPS) المستكشفين في الوصول إلى الأماكن؟",
+        opts: ["بالاتصال بالأقمار الصناعية", "بقياس درجة حرارة التربة", "بطباعة الخرائط الورقية فقط"],
+        a: 0,
+        why: "يعتمد نظام تحديد المواقع العالمي (GPS) على الاتصال بالأقمار الصناعية لتحديد الأماكن بدقة."
+      },
+      {
+        q: "ما الميزة الرائعة التي يتميز بها جهاز (Rover C4) عند مسح باطن الأرض؟",
+        opts: ["إنشاء صور ثلاثية الأبعاد وتحديد عمق الأهداف", "تشغيل مقاطع الفيديو والموسيقى", "تصوير السماء ليلاً فقط"],
+        a: 0,
+        why: "جهاز Rover C4 يكشف الأجسام والمعادن وينشئ صوراً ثلاثية الأبعاد تحدد مواقع الأهداف وعمقها."
+      },
+      {
+        q: "يستعين العلماء بصور الأقمار الصناعية والطائرات من دون طيار لاستكشاف المناطق قبل الحفر.",
+        opts: ["صح", "خطأ"],
+        a: 0,
+        why: "تساعد صور الأقمار الصناعية والطائرات بدون طيار العلماء في مسح المواقع من الأعلى بسهولة وأمان."
+      }
+    ]
+  },
+  {
+    title: "مختبر مكونات الحاسب وأنظمة التشغيل",
+    name: "المحطة الثانية",
+    emoji: "💻",
+    desc: "الدرسان الثاني والثالث: المكونات الملموسة، البرمجيات، ودور نظام التشغيل.",
+    badge: "💻 مهندس الحاسب الذكي",
+    questions: [
+      {
+        q: "تُعد لوحة المفاتيح والكاميرا والميكروفون وشاشة اللمس من أمثلة:",
+        opts: ["أجهزة الإدخال (Input Devices)", "أجهزة الإخراج (Output Devices)", "أنظمة التشغيل"],
+        a: 0,
+        why: "هذه الأجهزة تُدخل البيانات (نصوص، صور، صوت) إلى جهاز الحاسب الآلي، لذا فهي أجهزة إدخال."
+      },
+      {
+        q: "أيٌّ مما يلي يُعد من أجهزة الإخراج التي تساعد ذوي الاحتياجات الخاصة غير الناطقين على التواصل؟",
+        opts: ["مركّب الكلام (Speech Synthesizer)", "الميكروفون", "الفأرة (Mouse)"],
+        a: 0,
+        why: "مركّب الكلام يحوّل النص المكتوب إلى صوت مسموع، مما يساعد غير الناطقين على التعبير والتواصل."
+      },
+      {
+        q: "يُعتبر برنامج معالجة النصوص (Microsoft Word) وبرنامج الجداول الحسابية (Excel) من البرمجيات (Software).",
+        opts: ["صح", "خطأ"],
+        a: 0,
+        why: "البرامج والتطبيقات التي نستخدمها على الحاسب تُسمى برمجيات (Software)، بينما القطع الملموسة تُسمى (Hardware)."
+      },
+      {
+        q: "ما الدور الأساسي لنظام التشغيل مثل (Windows) عندما تكتب تقريراً في برنامج Word؟",
+        opts: ["يرسل البيانات إلى وحدة المعالجة المركزية (CPU) ويعرض النتائج على الشاشة", "يُصلح كابل الفأرة المقطوع", "يصنع لوحة المفاتيح"],
+        a: 0,
+        why: "نظام التشغيل هو الوسيط الذي يرسل البيانات من البرنامج إلى وحدة المعالجة المركزية (CPU) ثم يعرض المعلومات."
+      },
+      {
+        q: "تعتمد فكرة عمل الحاسب الآلي على استقبال «البيانات» ثم معالجتها لإخراج «المعلومات».",
+        opts: ["صح", "خطأ"],
+        a: 0,
+        why: "الحاسب يستقبل البيانات (Data) عبر وحدات الإدخال، ويعالجها في الـ CPU، ثم يعرض المعلومات (Information)."
+      }
+    ]
+  },
+  {
+    title: "واحة التكنولوجيا المساعدة وحل الأعطال",
+    name: "المحطة الثالثة",
+    emoji: "🦾",
+    desc: "الدرسان الرابع والخامس: التكنولوجيا المساعدة لذوي الهمم وحل المشكلات الشائعة.",
+    badge: "🦾 بطل الحلول التقنية",
+    questions: [
+      {
+        q: "أي نوع من التكنولوجيا المساعدة يقوم بتكبير الكلمات والصور على الشاشة لمساعدة ضعاف البصر؟",
+        opts: ["برمجيات تكبير الشاشة", "سماعات الأذن", "الأدوات الرياضية"],
+        a: 0,
+        why: "برمجيات تكبير الشاشة تكبّر كل ما يظهر على شاشة الكمبيوتر ليسهل على ضعاف البصر قراءته."
+      },
+      {
+        q: "تساعد برمجيات التواصل البديلة الأشخاص ذوي صعوبات النطق واللغة عن طريق تحويل النص إلى كلام أو الكلام إلى نص.",
+        opts: ["صح", "خطأ"],
+        a: 0,
+        why: "تُتيح برمجيات التواصل البديلة تحويل النص لكلام أو العكس لمساعدة ذوي صعوبات النطق واللغة."
+      },
+      {
+        q: "توقّف مؤشر الفأرة (Mouse) عن العمل فجأة، ما أول خطوة ذكية تقوم بها لحل المشكلة؟",
+        opts: ["التأكد من توصيل كابل الفأرة في المكان الصحيح باللوحة الأم", "مسح جميع الصور من الجهاز", "إغلاق شاشة الحاسب فقط"],
+        a: 0,
+        why: "عند تعطل الفأرة أو لوحة المفاتيح، نتحقق أولاً من توصيل الكابل في المكان الصحيح باللوحة الأم ثم نعيد التشغيل."
+      },
+      {
+        q: "تجمّدت شاشة الحاسب الآلي (Windows) ولم تعد تستجيب، أي مجموعة أزرار تضغط عليها معاً؟",
+        opts: ["Ctrl + Alt + Del", "Shift + Space", "Enter + Esc"],
+        a: 0,
+        why: "الضغط باستمرار على أزرار (Ctrl + Alt + Del) معاً يساعد في حل مشكلة تجمد الشاشة في نظام ويندوز."
+      },
+      {
+        q: "إذا قمت بتنزيل ملف من الإنترنت ولم تجده، فأين تبحث عنه أولاً في جهازك؟",
+        opts: ["في مجلد التنزيلات (Downloads)", "في سلة المهملات فقط", "في إعدادات الصوت"],
+        a: 0,
+        why: "الملفات التي يتم تحميلها من الإنترنت تُحفظ تلقائياً في مجلد التنزيلات (Downloads)."
+      }
+    ]
+  },
+  {
+    title: "مركز تحليل البيانات والتحدي النهائي",
+    name: "المحطة الرابعة",
+    emoji: "📊",
+    desc: "الدرس السادس ومراجعة الوحدة: جمع البيانات الموثوقة وتحليلها وتمثيلها بيانياً.",
+    badge: "👑 بطل التكنولوجيا الرقمي",
+    questions: [
+      {
+        q: "يجمع العلماء البيانات من عدة مصادر مثل الكتب والسجلات والاستبيانات والتجارب، بشرط أن تكون:",
+        opts: ["من مصدر موثوق", "من أي إشاعة غير مؤكدة", "من ألعاب الفيديو فقط"],
+        a: 0,
+        why: "للحصول على نتائج دقيقة، يجب التأكد دائماً من أن البيانات مأخوذة من مصادر موثوقة."
+      },
+      {
+        q: "ما المقصود بعملية «تحليل البيانات» في البحث العلمي؟",
+        opts: ["مراجعة النتائج التي تم جمعها وتفسير معناها", "حذف جميع الأرقام والرسومات", "إغلاق برنامج الجداول الحسابية"],
+        a: 0,
+        why: "تحليل البيانات يعني مراجعة النتائج وتفسير معناها لاكتشاف المعلومات المفيدة."
+      },
+      {
+        q: "أي برنامج يُستخدم لتمثيل البيانات بيانياً بالأعمدة لمقارنة الأرقام بسهولة ووضوح؟",
+        opts: ["برنامج الجداول الحسابية (Excel)", "برنامج الرسام (Paint)", "مشغل الصوتيات"],
+        a: 0,
+        why: "برنامج الجداول الحسابية (Excel) يساعد في تنظيم البيانات وعرضها برسوم بيانية واضحة بالأعمدة."
+      },
+      {
+        q: "تساعد الأطراف الصناعية والأدوات الرياضية الخاصة ذوي الهمم الذين فقدوا أحد أطرافهم على ممارسة رياضة مثل تسلق الجبال.",
+        opts: ["صح", "خطأ"],
+        a: 0,
+        why: "الأدوات الرياضية والأطراف الصناعية تمكّن الأشخاص الذين فقدوا أحد أطرافهم من ممارسة الرياضة والأنشطة اليومية."
+      },
+      {
+        q: "مهمة البطل الشاملة: إذا أراد عالم آثار تحديد موقع معبد مدفون ثم تحليل بياناته وعرضها، فما الترتيب الصحيح؟",
+        opts: [
+          "استخدام GPS والرادار المخترق للأرض ← جمع البيانات الموثوقة ← تحليلها بالرسم البياني في Excel",
+          "رسم أعمدة في Excel ← إطفاء الحاسب ← البحث في مجلد الصور",
+          "الضغط على Ctrl+Alt+Del ← تشغيل مكبرات الصوت ← حفر الأرض عشوائياً"
+        ],
+        a: 0,
+        why: "يبدأ المستكشف بتحديد الموقع والأجسام بالـ GPS والرادار، ثم يجمع البيانات ويحللها بيانياً في Excel!"
+      }
+    ]
+  }
+];
+
+const state = {
+  name: "",
+  score: 0,
+  completed: [],
+  badges: [],
+  answered: [],
+  outcomes: {},
+  level: 0,
+  index: 0,
+  startedAt: 0,
+  levelStartScore: 0,
+  levelBaseScores: {},
+  levelScoreTotals: {},
+  soundEnabled: true
+};
+
+function save() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify({ ...state, level: 0, index: 0 }));
+  updateStats();
+}
+
+function load() {
+  try {
+    const s = JSON.parse(localStorage.getItem(STORAGE_KEY));
+    if (s) {
+      Object.assign(state, s);
+      if (!s.outcomes) state.outcomes = {};
+      if (!Array.isArray(s.answered)) state.answered = [];
+      if (!Array.isArray(s.badges)) state.badges = [];
+      if (!Array.isArray(s.completed)) state.completed = [];
+      if (typeof state.soundEnabled !== "boolean") state.soundEnabled = true;
+      if (!state.levelBaseScores) state.levelBaseScores = {};
+      if (!state.levelScoreTotals) state.levelScoreTotals = {};
+      state.level = 0;
+      state.index = 0;
+    }
+  } catch (e) {}
+}
+
+function updateStats() {
+  document.getElementById("score").textContent = state.score;
+  document.getElementById("completed").textContent = state.completed.length;
+  document.getElementById("progressText").textContent = `${state.completed.length} من 4 محطات مكتملة`;
+  document.getElementById("progressFill").style.width = (state.completed.length / 4 * 100) + "%";
+  renderLevels();
+  renderRouteMap();
+  renderDashboard();
+}
+
+function renderRouteMap() {
+  const el = document.getElementById("routeMap");
+  if (!el) return;
+  el.innerHTML = `<div class="route-line">${levels.map((l, i) => {
+    const done = state.completed.includes(i);
+    return `${i ? '<div class="route-track ' + (state.completed.includes(i - 1) ? 'done' : '') + '"></div>' : ''}<div class="route-stop ${done ? 'reached' : ''}"><span class="pin">${done ? '✅' : l.emoji}</span>${i + 1}. ${l.name}${state.badges.includes(l.badge) ? '<br>🏅' : ''}</div>`;
+  }).join('')}</div><div class="plane" aria-label="المركبة الرقمية تتقدم على الخريطة">🛸</div>`;
+}
+
+function renderLevels() {
+  const g = document.getElementById("levelGrid");
+  g.innerHTML = "";
+  levels.forEach((l, i) => {
+    const done = state.completed.includes(i);
+    const unlocked = i === 0 || state.completed.includes(i - 1);
+    const d = document.createElement("div");
+    d.className = "levelcard" + (!unlocked ? " locked" : "");
+    d.innerHTML = `
+      <div class="emoji">${done ? "✅" : l.emoji}</div>
+      <h3>${i + 1}. ${l.title}</h3>
+      <p>${l.desc}</p>
+      <p style="color:${done ? 'var(--green)' : unlocked ? 'var(--cyan)' : 'var(--muted)'};font-weight:bold">
+        ${done ? "مكتملة — يمكنك إعادتها لتحسين نتيجتك" : unlocked ? "متاحة الآن للانطلاق!" : "🔒 أكمل المحطة السابقة أولاً"}
+      </p>
+      <button class="${unlocked ? "primary" : "secondary"}" ${unlocked ? "" : "disabled"} onclick="beginLevel(${i})">
+        ${done ? "🔁 إعادة المحطة" : unlocked ? "🚀 ابدأ المحطة" : "🔒 مغلقة"}
+      </button>`;
+    g.appendChild(d);
+  });
+}
+
+function levelStats(i) {
+  const l = levels[i];
+  const total = l.questions.length;
+  const keys = Object.keys(state.outcomes || {}).filter(k => k.startsWith(`${i}-`));
+  const answered = keys.length;
+  const correct = keys.filter(k => state.outcomes[k] === true).length;
+  const wrong = keys.filter(k => state.outcomes[k] === false).length;
+  return {
+    total,
+    answered,
+    correct,
+    wrong,
+    accuracy: answered ? Math.round(correct / answered * 100) : 0,
+    completion: Math.round(answered / total * 100),
+    passed: state.completed.includes(i),
+    badge: state.badges.includes(l.badge)
+  };
+}
+
+function renderDashboard() {
+  const filter = document.getElementById("dashFilter");
+  const chosen = filter ? filter.value : "all";
+  const indices = chosen === "all" ? levels.map((_, i) => i) : [Number(chosen)];
+  const stats = indices.map(i => ({ i, ...levelStats(i) }));
+  const totalAnswered = stats.reduce((a, x) => a + x.answered, 0);
+  const totalCorrect = stats.reduce((a, x) => a + x.correct, 0);
+  const totalQuestions = stats.reduce((a, x) => a + x.total, 0);
+  const accuracy = totalAnswered ? Math.round(totalCorrect / totalAnswered * 100) : 0;
+  const k = document.getElementById("dashKpis");
+  const rows = document.getElementById("dashLevels");
+  if (!k || !rows) return;
+
+  k.innerHTML = `
+    <div class="dash-kpi"><span>⭐ مجموع النقاط الكلي</span><strong>${state.score}</strong></div>
+    <div class="dash-kpi"><span>✍️ أسئلة تمت الإجابة عنها</span><strong>${totalAnswered}/${totalQuestions}</strong></div>
+    <div class="dash-kpi"><span>🎯 الدقة الرقمية</span><strong>${accuracy}%</strong></div>
+    <div class="dash-kpi"><span>🏅 الشارات المكتسبة</span><strong>${chosen === "all" ? state.badges.length : stats.filter(x => x.badge).length}</strong></div>`;
+
+  rows.innerHTML = stats.map(x => {
+    const l = levels[x.i];
+    return `
+      <div class="dash-level">
+        <div class="dash-level-head">
+          <strong>${l.emoji} ${l.name}: ${l.title}</strong>
+          <span style="color:${x.passed ? 'var(--green)' : 'var(--orange)'}">${x.passed ? "✅ مكتملة" : "⏳ قيد التقدم"}</span>
+        </div>
+        <div class="progressbar" aria-label="نسبة إنجاز الأسئلة"><div style="width:${x.completion}%"></div></div>
+        <div class="dash-meta">
+          <span>إنجاز الأسئلة: ${x.completion}%</span>
+          <span>صحيح: ${x.correct}</span>
+          <span>خطأ: ${x.wrong}</span>
+          <span>الدقة: ${x.accuracy}%</span>
+          <span>${x.badge ? `🏅 ${l.badge}` : "🔒 لا توجد شارة بعد"}</span>
+        </div>
+      </div>`;
+  }).join("");
+}
+
+function show(id) {
+  document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+}
+
+function startGame() {
+  const entered = document.getElementById("playerName").value.trim();
+  if (!entered) {
+    document.getElementById("playerName").focus();
+    document.getElementById("helperBubble").textContent = "اكتب اسمك أولاً يا بطل حتى أشجعك باسمك!";
+    return;
+  }
+  state.name = entered;
+  save();
+  document.getElementById("mainNav").style.display = "flex";
+  document.getElementById("helperBubble").textContent = `أهلاً يا ${state.name}! أنا بيكسو، هيا نستكشف عالم التكنولوجيا معاً!`;
+  goHome();
+}
+
+function goHome() {
+  updateStats();
+  show("home");
+  document.getElementById("mainNav").style.display = state.name ? "flex" : "none";
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function goToSection(id) {
+  if (!state.name) { show("welcome"); return; }
+  goHome();
+  setTimeout(() => document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" }), 40);
+}
+
+function returnToDashboard() {
+  save();
+  goHome();
+  document.getElementById("learnerDashboard").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+/* نظام الصوت والقراءة باللغة العربية */
+let cyberOnlineAudio = null;
+let cyberChimeContext = null;
+let cyberAudioQueue = [];
+let cyberAudioIndex = 0;
+
+function splitArabicForTTS(message, maxLen = 170) {
+  const words = String(message || '').trim().split(/\s+/);
+  const chunks = [];
+  let current = '';
+  for (const word of words) {
+    const next = current ? current + ' ' + word : word;
+    if (next.length > maxLen && current) {
+      chunks.push(current);
+      current = word;
+    } else {
+      current = next;
+    }
+  }
+  if (current) chunks.push(current);
+  return chunks;
+}
+
+function speakOnlineArabic(message, helper) {
+  if (!state.soundEnabled) return;
+  const text = String(message || '').trim();
+  if (!text) return;
+
+  // محاولة استخدام Web Speech API أولاً إذا كانت مدعومة باللغة العربية، مع بديل TTS عبر الإنترنت
+  if ('speechSynthesis' in window) {
+    try {
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = 'ar-EG';
+      utter.rate = 0.95;
+      if (helper) helper.textContent = 'بيكسو يقرأ لك السؤال بصوت واضح… 🔊';
+      utter.onend = () => {
+        if (helper) helper.textContent = 'انتهت القراءة! اختر إجابتك الذكية يا بطل.';
+      };
+      utter.onerror = () => fallbackOnlineTTS(text, helper);
+      window.speechSynthesis.speak(utter);
+      return;
+    } catch (e) {}
+  }
+  fallbackOnlineTTS(text, helper);
+}
+
+function fallbackOnlineTTS(text, helper) {
+  if (!navigator.onLine) {
+    if (helper) helper.textContent = 'لتشغيل قراءة السؤال، تأكد من الاتصال بالإنترنت ثم اضغط على السؤال مرة أخرى.';
+    return;
+  }
+  try {
+    if (cyberOnlineAudio) { cyberOnlineAudio.pause(); cyberOnlineAudio.currentTime = 0; }
+    cyberAudioQueue = splitArabicForTTS(text);
+    cyberAudioIndex = 0;
+    if (!cyberOnlineAudio) cyberOnlineAudio = new Audio();
+    cyberOnlineAudio.preload = 'auto';
+    cyberOnlineAudio.onended = () => { cyberAudioIndex++; playNextOnlineArabicChunk(helper); };
+    cyberOnlineAudio.onerror = () => {
+      if (helper) helper.textContent = 'تعذّر تشغيل القراءة الصوتية حالياً.';
+    };
+    playNextOnlineArabicChunk(helper);
+  } catch (e) {
+    console.error(e);
+  }
+}
+
+function playNextOnlineArabicChunk(helper) {
+  if (cyberAudioIndex >= cyberAudioQueue.length) {
+    if (helper) helper.textContent = 'انتهت قراءة السؤال. اختر إجابتك!';
+    return;
+  }
+  const chunk = cyberAudioQueue[cyberAudioIndex];
+  const url = 'https://translate.google.com/translate_tts?ie=UTF-8&client=gtx&tl=ar&dt=t&q=' + encodeURIComponent(chunk);
+  cyberOnlineAudio.src = url;
+  if (helper) helper.textContent = 'بيكسو يقرأ لك السؤال…';
+  const result = cyberOnlineAudio.play();
+  if (result && typeof result.catch === 'function') {
+    result.catch(() => {
+      if (helper) helper.textContent = 'اضغط على أيقونة السماعة 🔊 لسماع السؤال.';
+    });
+  }
+}
+
+function speakArabic(message) {
+  speakOnlineArabic(message, document.getElementById('helperBubble'));
+}
+
+function stopCurrentAudio() {
+  cyberAudioQueue = [];
+  cyberAudioIndex = 0;
+  if ('speechSynthesis' in window) {
+    try { window.speechSynthesis.cancel(); } catch (e) {}
+  }
+  if (cyberOnlineAudio) {
+    cyberOnlineAudio.pause();
+    cyberOnlineAudio.currentTime = 0;
+    cyberOnlineAudio.removeAttribute('src');
+    cyberOnlineAudio.load();
+  }
+  if (cyberChimeContext) {
+    try { cyberChimeContext.close(); } catch (e) {}
+    cyberChimeContext = null;
+  }
+}
+
+function updateAudioButton() {
+  const b = document.getElementById('audioToggle');
+  if (!b) return;
+  b.textContent = state.soundEnabled ? '🔊' : '🔇';
+  b.classList.toggle('muted', !state.soundEnabled);
+  b.setAttribute('aria-label', state.soundEnabled ? 'كتم الصوت' : 'تشغيل الصوت');
+  b.title = state.soundEnabled ? 'كتم الصوت' : 'تشغيل الصوت';
+}
+
+function toggleAudio() {
+  state.soundEnabled = !state.soundEnabled;
+  if (!state.soundEnabled) stopCurrentAudio();
+  updateAudioButton();
+  save();
+}
+
+function readQuestion(text) {
+  const helper = document.getElementById('helperBubble');
+  const message = String(text || '').trim();
+  if (!message) return;
+  speakOnlineArabic(message, helper);
+}
+
+function bindQuestionAudio(text) {
+  const play = (event) => {
+    if (event) { event.preventDefault(); event.stopPropagation(); }
+    readQuestion(text);
+  };
+  const button = document.getElementById("questionAudioBtn");
+  if (button) button.onclick = play;
+  const question = document.querySelector("#questionArea .question");
+  if (question) {
+    question.setAttribute("role", "button");
+    question.setAttribute("tabindex", "0");
+    question.setAttribute("aria-label", "اضغط على نص السؤال لسماعه");
+    question.title = "اضغط على السؤال لسماعه";
+    question.addEventListener("click", play);
+    question.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" || event.key === " ") play(event);
+    });
+  }
+}
+
+function playCheerChime() {
+  if (!state.soundEnabled) return;
+  try {
+    const C = window.AudioContext || window.webkitAudioContext;
+    if (!C) return;
+    const c = new C();
+    cyberChimeContext = c;
+    [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
+      const o = c.createOscillator(), g = c.createGain();
+      o.type = "triangle";
+      o.frequency.value = f;
+      g.gain.setValueAtTime(.0001, c.currentTime + i * .1);
+      g.gain.exponentialRampToValueAtTime(.14, c.currentTime + i * .1 + .025);
+      g.gain.exponentialRampToValueAtTime(.0001, c.currentTime + i * .1 + .22);
+      o.connect(g);
+      g.connect(c.destination);
+      o.start(c.currentTime + i * .1);
+      o.stop(c.currentTime + i * .1 + .24);
+    });
+    setTimeout(() => c.close(), 1200);
+  } catch (e) {}
+}
+
+function celebrate() {
+  const layer = document.createElement("div");
+  layer.className = "celebrate-layer";
+  document.body.appendChild(layer);
+  const icons = ["⭐", "🤖", "🛰️", "💻", "🚀", "⚡"];
+  for (let i = 0; i < 28; i++) {
+    const el = document.createElement("span");
+    el.className = "celebrate-piece";
+    el.textContent = icons[i % icons.length];
+    el.style.left = (Math.random() * 100) + "%";
+    el.style.animationDelay = (Math.random() * .45) + "s";
+    layer.appendChild(el);
+  }
+  setTimeout(() => layer.remove(), 2300);
+}
+
+function beginLevel(i) {
+  if (i > 0 && !state.completed.includes(i - 1)) return;
+  if (state.levelBaseScores[i] !== undefined) {
+    const previousContribution = Number(state.levelScoreTotals[i] || 0);
+    state.score -= previousContribution;
+    state.levelBaseScores[i] = state.score;
+    state.levelScoreTotals[i] = 0;
+    state.answered = state.answered.filter(k => !k.startsWith(`${i}-`));
+    Object.keys(state.outcomes).forEach(k => { if (k.startsWith(`${i}-`)) delete state.outcomes[k]; });
+  } else {
+    state.levelBaseScores[i] = state.score;
+    state.levelScoreTotals[i] = 0;
+  }
+  state.level = i;
+  state.index = 0;
+  state.levelStartScore = state.score;
+  save();
+  document.getElementById("helperBubble").textContent = `هيا يا ${state.name || "بطل التكنولوجيا"}! اقرأ البطاقة التوضيحية وفكّر جيداً.`;
+  show("game");
+  renderQuestion();
+}
+
+/* بطاقة الإنفوجرافيك المخصصة لمادة ICT */
+function buildQuestionVisual(q, l) {
+  const text = (q && q.q ? q.q : "") + " " + (l && l.title ? l.title : "");
+  let v = {
+    art: "🤖",
+    one: "⚡",
+    two: "💡",
+    title: "أسرار تكنولوجيا المعلومات والاتصالات",
+    steps: [
+      ["🔍", "اقرأ السؤال", "تأمل المفهوم التقني"],
+      ["🧠", "حلّل الفكرة", "اربط الأداة بوظيفتها"],
+      ["🚀", "اختر بدقة", "احصد النقاط والنجوم"]
+    ]
+  };
+
+  if (/الرادار|المغناطيسية|GPS|Rover|الآثار|الأقمار/.test(text)) {
+    v = {
+      art: "🛰️",
+      one: "📡",
+      two: "🧭",
+      title: "أدوات الاستكشافات العلمية الحديثة",
+      steps: [
+        ["🛰️", "GPS والأقمار", "تحديد الموقع من الفضاء"],
+        ["📡", "الرادار GPR", "كشف الأجسام تحت الأرض"],
+        ["🧲", "المغناطيسية وRover", "كشف المعادن وصور 3D"]
+      ]
+    };
+  } else if (/الإدخال|الإخراج|Software|Word|Excel|Windows|CPU|البيانات|مركّب الكلام/.test(text) && !/الرسم البياني|تحليل البيانات|مصادر/.test(text)) {
+    v = {
+      art: "💻",
+      one: "⌨️",
+      two: "🖥️",
+      title: "كيف يعمل جهاز الحاسب الآلي؟",
+      steps: [
+        ["⌨️", "وحدات الإدخال", "إدخال البيانات (Data)"],
+        ["⚙️", "نظام التشغيل وCPU", "معالجة البيانات بسرعة"],
+        ["🖥️", "وحدات الإخراج", "عرض المعلومات (Information)"]
+      ]
+    };
+  } else if (/التكنولوجيا المساعدة|ضعاف البصر|التواصل البديلة|الفأرة|Ctrl|Downloads|الأطراف الصناعية/.test(text)) {
+    v = {
+      art: "🦾",
+      one: "🔧",
+      two: "♿",
+      title: "التكنولوجيا المساعدة وحل الأعطال",
+      steps: [
+        ["🦾", "دعم ذوي الهمم", "تكبير الشاشة والتواصل البديل"],
+        ["🔌", "فحص التوصيلات", "التأكد من الكابلات والتنزيلات"],
+        ["⌨️", "اختصار الإنقاذ", "Ctrl + Alt + Del لتجمد الشاشة"]
+      ]
+    };
+  } else if (/مصادر|تحليل البيانات|Excel|الأعمدة|مهمة البطل/.test(text)) {
+    v = {
+      art: "📊",
+      one: "📚",
+      two: "📈",
+      title: "رحلة جمع البيانات وتحليلها",
+      steps: [
+        ["📚", "مصادر موثوقة", "الكتب، السجلات، الاستبيانات"],
+        ["🔍", "تحليل البيانات", "مراجعة النتائج وتفسيرها"],
+        ["📊", "الرسم البياني", "المقارنة بالأعمدة في Excel"]
+      ]
+    };
+  }
+
+  return `
+    <section class="question-visual" aria-label="بطاقة إنفوجرافيك توضيحية للسؤال">
+      <div class="visual-picture" role="img" aria-label="${v.title}">
+        ${v.art}
+        <span class="visual-mini one">${v.one}</span>
+        <span class="visual-mini two">${v.two}</span>
+      </div>
+      <div>
+        <div class="visual-heading">📊 إنفوجرافيك رقمي: ${v.title}</div>
+        <div class="infographic-steps">
+          ${v.steps.map((st, i) => `
+            <div class="info-step">
+              <span class="step-icon">${st[0]}</span>
+              <b>${i + 1}. ${st[1]}</b>
+              <small>${st[2]}</small>
+            </div>`).join("")}
+        </div>
+        <div class="info-ribbon">💡 تلميح بيكسو: اضغط على السؤال أو أيقونة 🔊 لسماعه بوضوح!</div>
+      </div>
+    </section>`;
+}
+
+function renderQuestion() {
+  const l = levels[state.level];
+  document.getElementById("levelEyebrow").textContent = l.name;
+  document.getElementById("levelTitle").textContent = l.title;
+  document.getElementById("levelIntro").textContent = l.desc;
+  const area = document.getElementById("questionArea");
+  area.innerHTML = "";
+
+  const qs = l.questions;
+  const q = qs[state.index];
+  const key = `${state.level}-${state.index}`;
+  document.getElementById("questionCounter").textContent = `السؤال ${state.index + 1} من ${qs.length}`;
+  document.getElementById("questionFill").style.width = (state.index / qs.length * 100) + "%";
+  state.startedAt = Date.now();
+
+  area.innerHTML = buildQuestionVisual(q, l) + `
+    <div class="question">${q.q}</div>
+    <div class="actions" style="margin-top:8px">
+      <button class="secondary question-audio" type="button" aria-label="استمع إلى السؤال" title="استمع إلى السؤال" id="questionAudioBtn">🔊</button>
+    </div>
+    <div class="options">
+      ${q.opts.map((o, j) => `<button class="option" onclick="answer(${j})">${["أ", "ب", "ج", "د"][j]}. ${o}</button>`).join("")}
+    </div>
+    <div id="feedback" class="feedback">اختر إجابتك الذكية يا ${escapeHtml(state.name || "بطل التكنولوجيا")}!</div>
+    <div class="actions">
+      <button class="primary" id="nextBtn" style="display:none" onclick="nextQuestion()">السؤال التالي ←</button>
+    </div>`;
+
+  bindQuestionAudio(q.q);
+
+  if (state.answered.includes(key)) {
+    document.querySelectorAll(".option").forEach(b => b.disabled = true);
+    document.querySelectorAll(".option")[q.a].classList.add("correct");
+    const fb = document.getElementById("feedback");
+    fb.textContent = `يا ${state.name}، سبق أن أجبت عن هذا السؤال. ${q.why}`;
+    document.getElementById("nextBtn").style.display = "inline-block";
+    document.getElementById("helperBubble").textContent = `هيا نكمل يا ${state.name}! هذا السؤال تم احتسابه سابقاً.`;
+  }
+}
+
+function answer(n) {
+  const l = levels[state.level];
+  const q = l.questions[state.index];
+  const key = `${state.level}-${state.index}`;
+  const buttons = [...document.querySelectorAll(".option")];
+  const fb = document.getElementById("feedback");
+
+  if (state.answered.includes(key)) return;
+  buttons.forEach(b => b.disabled = true);
+  const nextBtn = document.getElementById("nextBtn");
+
+  if (n === q.a) {
+    state.outcomes[key] = true;
+    buttons[n].classList.add("correct");
+    fb.className = "feedback good";
+    const isFast = (Date.now() - state.startedAt) < 10000;
+    const earned = 10 + (isFast ? 5 : 0);
+    state.score += earned;
+    state.answered.push(key);
+    fb.textContent = `أحسنت يا ${state.name}! ${q.why} حصلت على ${earned} نقطة${isFast ? " (بما فيها 5 نقاط مكافأة السرعة ⚡)" : ""}.`;
+    document.getElementById("helperBubble").textContent = `ممتاز يا ${state.name}! إجابة ذكية جداً! 🤖✨`;
+    playCheerChime();
+    celebrate();
+    fb.classList.add("good-pop");
+  } else {
+    buttons[n].classList.add("wrong");
+    buttons[q.a].classList.add("correct");
+    state.answered.push(key);
+    state.outcomes[key] = false;
+    state.score -= 5;
+    fb.className = "feedback bad";
+    fb.textContent = `للأسف يا ${state.name}، الإجابة غير صحيحة (خُصمت 5 نقاط). المعلومة الصحيحة: ${q.why}`;
+    document.getElementById("helperBubble").textContent = `لا بأس يا ${state.name}، كل خطأ يعلمنا معلومة تقنية جديدة!`;
+  }
+
+  nextBtn.style.display = "inline-block";
+  nextBtn.textContent = state.index < l.questions.length - 1 ? "السؤال التالي ←" : "إنهاء المحطة ✓";
+  save();
+}
+
+function nextQuestion() {
+  if (state.index < levels[state.level].questions.length - 1) {
+    state.index++;
+    renderQuestion();
+  } else {
+    completeLevel();
+  }
+}
+
+function getLevelPercent(i) {
+  const l = levels[i];
+  const total = l.questions.length;
+  let correct = 0;
+  for (let q = 0; q < total; q++) {
+    if (state.outcomes[`${i}-${q}`] === true) correct++;
+  }
+  return Math.round(correct / total * 100);
+}
+
+function completeLevel() {
+  const i = state.level;
+  const percent = getLevelPercent(i);
+  const passed = percent >= 50;
+  const badgeEarnedNow = percent >= 60;
+
+  if (passed && !state.completed.includes(i)) state.completed.push(i);
+  if (badgeEarnedNow && !state.badges.includes(levels[i].badge)) state.badges.push(levels[i].badge);
+  const hasBadge = state.badges.includes(levels[i].badge);
+  state.levelScoreTotals[i] = state.score - (state.levelBaseScores[i] ?? state.score);
+  save();
+  updateStats();
+
+  document.getElementById("completeTitle").textContent = passed
+    ? (badgeEarnedNow ? `عظيم يا ${state.name || "بطل التكنولوجيا"}! 🎉` : `عمل رائع يا ${state.name || "مكتشف"}! 🚀`)
+    : `حاول مرة أخرى يا ${state.name || "بطل"}! 💪`;
+
+  document.getElementById("completeMessage").textContent = badgeEarnedNow
+    ? `اجتزت ${levels[i].title} بنجاح وحققت 60٪ أو أكثر؛ لذلك حصلت على الشارة الرقمية للمحطة. بيكسو فخور بك!`
+    : hasBadge
+      ? `أكملت إعادة ${levels[i].title} بنسبة ${percent}٪. شارتك الرقمية السابقة ما زالت محفوظة.`
+      : passed
+        ? `اجتزت ${levels[i].title} وفتحت المحطة التالية لأن نتيجتك 50٪ أو أكثر. تحتاج إلى 60٪ للحصول على الشارة الرقمية.`
+        : `نتيجتك أقل من 50٪، لذلك لم تجتز المحطة بعد. راجع التفسيرات وحاول مرة أخرى لفتح المحطة التالية.`;
+
+  document.getElementById("completePercent").textContent = percent;
+  document.getElementById("completeScore").textContent = state.score;
+  document.getElementById("badgeCaption").textContent = hasBadge ? "🏅 شارة المحطة الرقمية:" : "🔒 لم تحصل على الشارة هذه المرة";
+  const badge = document.getElementById("completeBadge");
+  badge.textContent = hasBadge ? levels[i].badge : (passed ? "اجتزت المحطة بلا شارة" : "لم تُجتز المحطة بعد");
+  badge.className = hasBadge ? "completion-badge" : "badge-missed";
+
+  document.getElementById("completeContinue").textContent = !passed
+    ? (state.completed.includes(i) ? "العودة للمحطات" : "🔄 إعادة المحاولة")
+    : (i === levels.length - 1 ? "🏆 عرض التتويج النهائي" : "🛸 الانطلاق للمحطة التالية");
+
+  document.getElementById("helperBubble").textContent = hasBadge
+    ? `برافو يا ${state.name || "بطل"}! شارة ${levels[i].badge} أُضيفت إلى إنجازاتك!`
+    : passed
+      ? `رائع يا ${state.name || "بطل"}! اجتزت المحطة بنسبة ${percent}٪.`
+      : `واصل المحاولة يا ${state.name || "بطل"}! تحتاج إلى 50٪ لفتح المحطة التالية.`;
+
+  show("home");
+  document.getElementById("levelCompleteModal").classList.add("open");
+}
+
+function retryCurrentLevel() {
+  const i = state.level;
+  document.getElementById("levelCompleteModal").classList.remove("open");
+  state.score -= Number(state.levelScoreTotals[i] || 0);
+  state.levelBaseScores[i] = state.score;
+  state.levelScoreTotals[i] = 0;
+  state.answered = state.answered.filter(k => !k.startsWith(`${i}-`));
+  Object.keys(state.outcomes).forEach(k => { if (k.startsWith(`${i}-`)) delete state.outcomes[k]; });
+  state.index = 0;
+  state.startedAt = 0;
+  save();
+  show("game");
+  renderQuestion();
+}
+
+function continueAfterLevel() {
+  const i = state.level;
+  if (getLevelPercent(i) < 50) {
+    if (state.completed.includes(i)) {
+      document.getElementById("levelCompleteModal").classList.remove("open");
+      show("home");
+      return;
+    }
+    retryCurrentLevel();
+    return;
+  }
+  document.getElementById("levelCompleteModal").classList.remove("open");
+
+  if (i === levels.length - 1) {
+    document.getElementById("finalMessage").textContent = `أحسنت يا ${state.name || "بطل التكنولوجيا"}! أكملت جميع محطات الوحدة الأولى في مادة تكنولوجيا المعلومات والاتصالات بنجاح.`;
+    document.getElementById("finalScore").textContent = state.score;
+    document.getElementById("finalBadges").innerHTML = state.badges.length
+      ? levels.filter(l => state.badges.includes(l.badge)).map(l => `<div class="badgeitem earned">${l.badge}</div>`).join("")
+      : '<p class="muted">لم تحصل على شارات بعد. أعد المحطات وحاول تحقيق 60٪ على الأقل.</p>';
+    celebrate();
+    playCheerChime();
+    show("results");
+  } else {
+    const next = i + 1;
+    document.getElementById("travelFromEmoji").textContent = levels[i].emoji;
+    document.getElementById("travelFrom").textContent = levels[i].name;
+    document.getElementById("travelToEmoji").textContent = levels[next].emoji;
+    document.getElementById("travelTo").textContent = levels[next].name;
+    document.getElementById("travelTitle").textContent = `المركبة الرقمية متجهة إلى ${levels[next].name} 🛸`;
+    document.getElementById("travelMessage").textContent = `أنجزت ${levels[i].name} بنجاح! بيكسو يرافقك الآن إلى ${levels[next].name}: ${levels[next].title}.`;
+    document.getElementById("travelModal").classList.add("open");
+  }
+}
+
+function landAtNextLevel() {
+  document.getElementById("travelModal").classList.remove("open");
+  beginLevel(state.level + 1);
+}
+
+function closeLevelCompleteToMap() {
+  document.getElementById("levelCompleteModal").classList.remove("open");
+  goHome();
+}
+
+function showInstructions() {
+  document.getElementById("instructionsModal").classList.add("open");
+}
+
+function closeInstructions() {
+  document.getElementById("instructionsModal").classList.remove("open");
+}
+
+function resetGame() {
+  document.getElementById("resetModal").classList.add("open");
+}
+
+function closeResetModal() {
+  document.getElementById("resetModal").classList.remove("open");
+}
+
+function confirmResetGame() {
+  closeResetModal();
+  localStorage.removeItem(STORAGE_KEY);
+  state.name = "";
+  state.score = 0;
+  state.completed = [];
+  state.badges = [];
+  state.answered = [];
+  state.outcomes = {};
+  state.levelBaseScores = {};
+  state.levelScoreTotals = {};
+  state.levelStartScore = 0;
+  state.soundEnabled = true;
+  updateAudioButton();
+  document.getElementById("playerName").value = "";
+  document.getElementById("mainNav").style.display = "none";
+  document.getElementById("helperBubble").textContent = "أهلاً يا بطل! أنا الروبوت بيكسو، اكتب اسمك لنبدأ مغامرة جديدة!";
+  show("welcome");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+
+load();
+document.getElementById("playerName").value = state.name || "";
+updateStats();
+if (state.name) {
+  show("home");
+  document.getElementById("mainNav").style.display = "flex";
+} else {
+  show("welcome");
+  document.getElementById("mainNav").style.display = "none";
+}
+
+document.getElementById("instructionsModal").addEventListener("click", e => { if (e.target.id === "instructionsModal") closeInstructions(); });
+document.getElementById("levelCompleteModal").addEventListener("click", e => { if (e.target.id === "levelCompleteModal") closeLevelCompleteToMap(); });
+document.getElementById("travelModal").addEventListener("click", e => { if (e.target.id === "travelModal") document.getElementById("travelModal").classList.remove("open"); });
+document.getElementById("resetModal").addEventListener("click", e => { if (e.target.id === "resetModal") closeResetModal(); });
+
+updateAudioButton();
+document.getElementById("helperBubble").textContent = state.name
+  ? `أهلاً بعودتك يا ${state.name}! أنا بيكسو، مستعدون لإكمال مغامرة الـ ICT!`
+  : "أهلاً يا بطل! أنا الروبوت بيكسو، سأرافقك من البداية حتى التتويج!";
+</script>
+</body>
+</html>
